@@ -5,9 +5,19 @@ INCLUDE Irvine32.inc
 INCLUDE GraphWin.inc
 
 .data
+ClassName BYTE "Connect4Class",0
+AppName BYTE "Connect 4",0
+
+wc WNDCLASS <NULL, WinProc, NULL, NULL, NULL, NULL, NULL, \
+    COLOR_WINDOW, NULL, ClassName>
+
+msg MSGStruct <>
+hInstance DWORD ?
 
 .code
 WinMain PROC
+
+
 
 WinMain ENDP
 
