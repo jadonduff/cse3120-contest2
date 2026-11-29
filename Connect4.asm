@@ -1,11 +1,14 @@
 ; CSE3120 Contest 2 - Connect 4 
 ; Authors: Jadon Duff and Ryan Gomes
 
+; Libraries
 INCLUDE Irvine32.inc
 INCLUDE GraphWin.inc
 
 .data
 
+; Code is using WinMain instead of Main
+; We are improving Connect 4, including using a window instead
 .code
 WinMain PROC
 
@@ -15,5 +18,4 @@ WinProc PROC,
 	hWnd:DWORD, localMsg:DWORD, wParam:DWORD, lParam:DWORD
 
 WinProc ENDP
-
 END WinMain
