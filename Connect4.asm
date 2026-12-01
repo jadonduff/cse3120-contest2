@@ -153,13 +153,31 @@ PrintBoard PROC uses eax ebx ecx edx edi
 			pop ecx
 
 		cleanup:
+			inc ecx
+			
+			cmp ecx, 41
+			ja DonePrinting
 
+			push edx
+
+			xor edx, edx
+			mov eax, ecx
+			mov edi, 7
+			div edi
+			cmp edx, 0
 			je ismod
 			jmp notmod
 
 			ismod:
+				pop edx
+				sub edx, 60
+				mov ebx, 500
+				jmp LoopBoard
 			notmod:
+				pop edx
+				add ebx, 60
 
+			jmp LoopBoard
 
 	DonePrinting:
 		ret
