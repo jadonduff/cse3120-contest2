@@ -13,6 +13,10 @@ INCLUDELIB user32.lib
 
 .data
 
+msg	      MSGStruct <>
+hMainWnd  DWORD ?
+hInstance DWORD ?
+
 ; Code is using WinMain instead of Main
 ; We are improving Connect 4, including using a window instead
 .code
