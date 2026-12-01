@@ -18,6 +18,8 @@ MainWin WNDCLASS <NULL,WinProc,NULL,NULL,NULL,NULL,NULL,COLOR_WINDOW,NULL,classN
 msg	      MSGStruct <>
 hMainWnd  DWORD ?
 hInstance DWORD ?
+GreetTitle BYTE "Main Window Active",0
+GreetText  BYTE "This is a test",0
 
 ; Code is using WinMain instead of Main
 ; We are improving Connect 4, including using a window instead
@@ -39,10 +41,16 @@ WinMain PROC
 	INVOKE RegisterClass, ADDR MainWin
 
 
+
+Exit_Program:
+	  INVOKE ExitProcess,0
 WinMain ENDP
 
 WinProc PROC,
 	hWnd:DWORD, localMsg:DWORD, wParam:DWORD, lParam:DWORD
+
+    INVOKE DefWindowProc, hWnd, localMsg, wParam, lParam
+    ret
 
 WinProc ENDP
 END WinMain
