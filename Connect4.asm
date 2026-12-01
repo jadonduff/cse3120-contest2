@@ -92,6 +92,15 @@ Exit_Program:
 WinMain ENDP
 
 PrintBoard PROC
+	mov ecx,0
+	cmp board[ecx],'A'
+	jne skip
+	INVOKE Ellipse, holder, 300, 300, 350, 350
+
+	skip:
+		INVOKE Ellipse, holder, 100, 100, 150, 150
+		INVOKE Ellipse, holder, 200, 200, 250, 250
+
 	ret
 PrintBoard ENDP
 
