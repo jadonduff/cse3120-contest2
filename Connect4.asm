@@ -114,6 +114,24 @@ PrintBoard PROC uses eax ebx ecx edx edi
 	mov edx, 500  ; y coordinate
 	mov ecx, 0
 
+	LoopBoard:
+		cmp board[ecx],'A'
+		jne skipa
+
+
+		jmp cleanup
+
+		skipa:
+
+
+		cleanup:
+
+			je ismod
+			jmp notmod
+
+			ismod:
+			notmod:
+
 
 	DonePrinting:
 		ret
