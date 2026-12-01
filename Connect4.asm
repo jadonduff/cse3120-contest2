@@ -1,9 +1,15 @@
 ; CSE3120 Contest 2 - Connect 4 
 ; Authors: Jadon Duff and Ryan Gomes
 
+.386
+.model flat,STDCALL
+
 ; Libraries
 INCLUDE Irvine32.inc
 INCLUDE GraphWin.inc
+
+INCLUDELIB gdi32.lib
+INCLUDELIB user32.lib
 
 .data
 
