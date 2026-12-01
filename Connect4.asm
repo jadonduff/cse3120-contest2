@@ -144,7 +144,7 @@ PrintGrid ENDP
 
 PrintBoard PROC uses eax ebx ecx edx edi
 
-	INVOKE CreatePen, PS_SOLID, 1, 00000000h
+	INVOKE CreatePen, PS_SOLID, 1, 0000FFFFh
 	mov hPen, eax
 
 	INVOKE SelectObject, holder, hPen
@@ -184,6 +184,15 @@ PrintBoard PROC uses eax ebx ecx edx edi
 				add edx, 50
 				mov holdY, edx
 				sub edx, 50
+
+			push ecx
+			push edx
+			INVOKE CreatePen, PS_SOLID, 2, 00FFFF00h
+			mov hPen, eax
+
+			INVOKE SelectObject, holder, hPen
+			pop edx
+			pop ecx
 
 			push ecx
 			push edx
