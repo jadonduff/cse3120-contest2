@@ -12,7 +12,9 @@ INCLUDELIB gdi32.lib
 INCLUDELIB user32.lib
 
 .data
-
+WindowName  BYTE "ASM Windows App",0
+className   BYTE "ASMWin",0
+MainWin WNDCLASS <NULL,WinProc,NULL,NULL,NULL,NULL,NULL,COLOR_WINDOW,NULL,className>
 msg	      MSGStruct <>
 hMainWnd  DWORD ?
 hInstance DWORD ?
@@ -21,6 +23,21 @@ hInstance DWORD ?
 ; We are improving Connect 4, including using a window instead
 .code
 WinMain PROC
+
+; Get a handle to the current process.
+	INVOKE GetModuleHandle, NULL
+	mov hInstance, eax
+	mov MainWin.hInstance, eax
+
+; Load the program's icon and cursor.
+	INVOKE LoadIcon, NULL, IDI_APPLICATION
+	mov MainWin.hIcon, eax
+	INVOKE LoadCursor, NULL, IDC_ARROW
+	mov MainWin.hCursor, eax
+
+; Register the window class.
+	INVOKE RegisterClass, ADDR MainWin
+
 
 WinMain ENDP
 
