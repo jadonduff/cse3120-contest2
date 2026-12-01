@@ -167,6 +167,15 @@ PrintBoard PROC uses eax ebx ecx edx edi
 
 		push ecx
 		push edx
+		INVOKE CreatePen, PS_SOLID, 2, 000000FFh
+		mov hPen, eax
+
+		INVOKE SelectObject, holder, hPen
+		pop edx
+		pop ecx
+
+		push ecx
+		push edx
 		INVOKE Ellipse, holder, ebx, edx, holdX, holdY
 		pop edx
 		pop ecx
