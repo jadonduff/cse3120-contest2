@@ -20,6 +20,11 @@ fIncUpdate DWORD ?
 rgbReserved BYTE 32 DUP(?)
 PAINTSTRUCT ENDS
 
+WM_PAINT = 000Fh
+BeginPaint PROTO, hWnd:DWORD, lpPaint:PTR PAINTSTRUCT
+EndPaint PROTO, hWnd:DWORD, lpPaint:PTR PAINTSTRUCT
+Ellipse PROTO STDCALL, :DWORD, :SDWORD, :SDWORD, :SDWORD, :SDWORD
+
 .data
 WindowName  BYTE "ASM Windows App",0
 className   BYTE "ASMWin",0
@@ -29,6 +34,7 @@ hMainWnd  DWORD ?
 hInstance DWORD ?
 GreetTitle BYTE "Main Window Active",0
 GreetText  BYTE "This is a test",0
+ps PAINTSTRUCT <>
 
 ; Code is using WinMain instead of Main
 ; We are improving Connect 4, including using a window instead
@@ -76,7 +82,14 @@ WinMain ENDP
 WinProc PROC,
 	hWnd:DWORD, localMsg:DWORD, wParam:DWORD, lParam:DWORD
 
-    INVOKE DefWindowProc, hWnd, localMsg, wParam, lParam
+	.IF localMsg == WM_PAINT
+		INVOKE BeginPaint, hWnd, ADDR ps
+		INVOKE Ellipse, eax, 100, 100, 50, 50
+		INVOKE EndPaint, hWnd, ADDR ps
+	.ELSE
+		INVOKE DefWindowProc, hWnd, localMsg, wParam, lParam
+	.ENDIF
+
     ret
 
 WinProc ENDP
