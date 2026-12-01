@@ -131,13 +131,27 @@ Exit_Program:
 WinMain ENDP
 
 PrintGrid PROC
-	INVOKE CreatePen, PS_SOLID, 3, 000000FFh
+	INVOKE CreatePen, PS_SOLID, 1, 00000000h
 	mov hPen, eax
 
 	INVOKE SelectObject, holder, hPen
 
-	INVOKE MoveToEx, holder, 100, 100, 0
-	INVOKE LineTo, holder, 300, 100
+	INVOKE MoveToEx, holder, 45, 50, 0
+	INVOKE LineTo, holder, 45, 455
+	INVOKE MoveToEx, holder, 105, 50, 0
+	INVOKE LineTo, holder, 105, 455
+	INVOKE MoveToEx, holder, 165, 50, 0
+	INVOKE LineTo, holder, 165, 455
+	INVOKE MoveToEx, holder, 225, 50, 0
+	INVOKE LineTo, holder, 225, 455
+	INVOKE MoveToEx, holder, 285, 50, 0
+	INVOKE LineTo, holder, 285, 455
+	INVOKE MoveToEx, holder, 345, 50, 0
+	INVOKE LineTo, holder, 345, 455
+	INVOKE MoveToEx, holder, 405, 50, 0
+	INVOKE LineTo, holder, 405, 455
+	INVOKE MoveToEx, holder, 465, 50, 0
+	INVOKE LineTo, holder, 465, 455
 
 	ret
 PrintGrid ENDP
