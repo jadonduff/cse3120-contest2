@@ -57,17 +57,31 @@ WinMain PROC
 
 		mov ecx, 0
 		mov board[ecx], 'B'
+		mov ecx, 1
+		mov board[ecx], 'B'
 		mov ecx, 2
 		mov board[ecx], 'B'
 		mov ecx, 3
 		mov board[ecx], 'B'
 		mov ecx, 4
 		mov board[ecx], 'B'
+		mov ecx, 5
+		mov board[ecx], 'B'
 		mov ecx, 6
 		mov board[ecx], 'B'
 		mov ecx, 7
 		mov board[ecx], 'B'
 		mov ecx, 8
+		mov board[ecx], 'B'
+		mov ecx, 20
+		mov board[ecx], 'B'
+		mov ecx, 30
+		mov board[ecx], 'B'
+		mov ecx, 40
+		mov board[ecx], 'B'
+		mov ecx, 41
+		mov board[ecx], 'B'
+		mov ecx, 42
 		mov board[ecx], 'B'
 
 ; Get a handle to the current process.
@@ -110,8 +124,8 @@ WinMain ENDP
 
 PrintBoard PROC uses eax ebx ecx edx edi
 
-	mov ebx, 500  ; x coordinate
-	mov edx, 500  ; y coordinate
+	mov ebx, 50  ; x coordinate
+	mov edx, 400  ; y coordinate
 	mov ecx, 0
 
 	LoopBoard:
@@ -171,7 +185,7 @@ PrintBoard PROC uses eax ebx ecx edx edi
 			ismod:
 				pop edx
 				sub edx, 60
-				mov ebx, 500
+				mov ebx, 50
 				jmp LoopBoard
 			notmod:
 				pop edx
