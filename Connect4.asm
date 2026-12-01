@@ -37,6 +37,8 @@ GreetTitle BYTE "Main Window Active",0
 GreetText  BYTE "This is a test",0
 ps PAINTSTRUCT <>
 holder DWORD ?
+holdX DWORD ?
+holdY DWORD ?
 
 row BYTE 6
 cols Byte 7
@@ -91,17 +93,18 @@ Exit_Program:
 	  INVOKE ExitProcess,0
 WinMain ENDP
 
-PrintBoard PROC
-	mov ecx,0
-	cmp board[ecx],'A'
-	jne skip
-	INVOKE Ellipse, holder, 300, 300, 350, 350
+PrintBoard PROC uses eax ebx ecx edx edi
+
+	mov ebx, 500  ; x coordinate
+	mov edx, 500  ; y coordinate
+	mov ecx, 0
 
 	skip:
 		INVOKE Ellipse, holder, 100, 100, 150, 150
 		INVOKE Ellipse, holder, 200, 200, 250, 250
 
-	ret
+	DonePrinting:
+		ret
 PrintBoard ENDP
 
 WinProc PROC,
@@ -109,7 +112,9 @@ WinProc PROC,
 
 	.IF localMsg == WM_LBUTTONDOWN		; mouse button?
 		mov ecx, 0
-		mov board[ecx], 'A'
+		mov board[ecx], 'B'
+		mov ecx, 1
+		mov board[ecx], 'B'
 		INVOKE InvalidateRect, hWnd, NULL, True
 		INVOKE UpdateWindow, hWnd
 	.ELSEIF localMsg == WM_PAINT
