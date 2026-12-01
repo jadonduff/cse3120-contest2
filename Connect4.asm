@@ -60,6 +60,25 @@ drawmsg BYTE "Game ends in a draw...", 0
 ; Code is using WinMain instead of Main
 ; We are improving Connect 4, including using a window instead
 .code
+
+GetUserMove PROC USES edx
+	mov		edx, OFFSET prompt
+	call	WriteString
+	call	ReadInt
+	mov		ecx, eax
+	ret
+
+GetUserMove ENDP
+
+GetAIMove PROC
+	mov		eax, 7
+	Call	RandomRange
+	inc		eax
+	mov		ecx, eax
+	ret
+
+GetAIMove ENDP
+
 WinMain PROC
 
 		mov ecx, 0
