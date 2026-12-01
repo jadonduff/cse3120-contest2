@@ -25,6 +25,11 @@ BeginPaint PROTO, hWnd:DWORD, lpPaint:PTR PAINTSTRUCT
 EndPaint PROTO, hWnd:DWORD, lpPaint:PTR PAINTSTRUCT
 Ellipse PROTO STDCALL, :DWORD, :SDWORD, :SDWORD, :SDWORD, :SDWORD
 InvalidateRect PROTO STDCALL, :DWORD, :DWORD, :DWORD
+MoveToEx PROTO STDCALL, :DWORD, :SDWORD, :SDWORD, :DWORD
+LineTo PROTO STDCALL, :DWORD, :SDWORD, :SDWORD
+CreatePen PROTO :DWORD, :SDWORD, :DWORD
+SelectObject PROTO :DWORD, :DWORD
+PS_SOLID EQU 0
 
 .data
 WindowName  BYTE "ASM Windows App",0
@@ -40,6 +45,7 @@ ps PAINTSTRUCT <>
 holder DWORD ?
 holdX DWORD ?
 holdY DWORD ?
+hPen DWORD ?
 
 row BYTE 6
 cols Byte 7
@@ -123,6 +129,18 @@ Message_Loop:
 Exit_Program:
 	  INVOKE ExitProcess,0
 WinMain ENDP
+
+PrintGrid PROC
+	INVOKE CreatePen, PS_SOLID, 3, 000000FFh
+	mov hPen, eax
+
+	INVOKE SelectObject, holder, hPen
+
+	INVOKE MoveToEx, holder, 100, 100, 0
+	INVOKE LineTo, holder, 300, 100
+
+	ret
+PrintGrid ENDP
 
 PrintBoard PROC uses eax ebx ecx edx edi
 
@@ -212,6 +230,7 @@ WinProc PROC,
 	.ELSEIF localMsg == WM_PAINT
 		INVOKE BeginPaint, hWnd, ADDR ps
 		mov holder, eax
+		CALL PrintGrid
 		CALL PrintBoard
 		INVOKE EndPaint, hWnd, ADDR ps
 	.ELSE
