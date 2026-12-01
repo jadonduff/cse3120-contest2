@@ -30,6 +30,7 @@ InvalidateRect PROTO STDCALL, :DWORD, :DWORD, :DWORD
 WindowName  BYTE "ASM Windows App",0
 className   BYTE "ASMWin",0
 MainWin WNDCLASS <NULL,WinProc,NULL,NULL,NULL,NULL,NULL,COLOR_WINDOW,NULL,className>
+WS_OVERLAPPEDWINDOW EQU 00CF0000h
 msg	      MSGStruct <>
 hMainWnd  DWORD ?
 hInstance DWORD ?
@@ -100,10 +101,11 @@ WinMain PROC
 
 ; Create the application's main window.
 	INVOKE CreateWindowEx, 0, ADDR className,
-	  ADDR WindowName,MAIN_WINDOW_STYLE,
-	  CW_USEDEFAULT,CW_USEDEFAULT,CW_USEDEFAULT,
-	  CW_USEDEFAULT,NULL,NULL,hInstance,NULL
+	  ADDR WindowName,WS_OVERLAPPEDWINDOW,
+	  CW_USEDEFAULT,CW_USEDEFAULT,520,500,NULL,NULL,hInstance,NULL
 	mov hMainWnd,eax
+
+INVOKE ShowWindow, hMainWnd, 1
 
 ; Begin the program's message-handling loop.
 Message_Loop:
