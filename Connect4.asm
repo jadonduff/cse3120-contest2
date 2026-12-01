@@ -11,6 +11,15 @@ INCLUDE GraphWin.inc
 INCLUDELIB gdi32.lib
 INCLUDELIB user32.lib
 
+PAINTSTRUCT STRUCT
+hdc DWORD ?
+fErase DWORD ?
+rcPaint RECT <>
+fRestore DWORD ?
+fIncUpdate DWORD ?
+rgbReserved BYTE 32 DUP(?)
+PAINTSTRUCT ENDS
+
 .data
 WindowName  BYTE "ASM Windows App",0
 className   BYTE "ASMWin",0
