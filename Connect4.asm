@@ -144,6 +144,11 @@ PrintGrid ENDP
 
 PrintBoard PROC uses eax ebx ecx edx edi
 
+	INVOKE CreatePen, PS_SOLID, 1, 00000000h
+	mov hPen, eax
+
+	INVOKE SelectObject, holder, hPen
+
 	mov ebx, 50  ; x coordinate
 	mov edx, 400  ; y coordinate
 	mov ecx, 0
@@ -221,10 +226,10 @@ WinProc PROC,
 	hWnd:DWORD, localMsg:DWORD, wParam:DWORD, lParam:DWORD
 
 	.IF localMsg == WM_LBUTTONDOWN		; mouse button?
-		mov ecx, 0
-		mov board[ecx], 'B'
-		mov ecx, 1
-		mov board[ecx], 'B'
+		mov ecx, 27
+		mov board[ecx], 'A'
+		mov ecx, 16
+		mov board[ecx], 'A'
 		INVOKE InvalidateRect, hWnd, NULL, True
 		INVOKE UpdateWindow, hWnd
 	.ELSEIF localMsg == WM_PAINT
