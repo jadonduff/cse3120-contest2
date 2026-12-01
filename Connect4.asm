@@ -114,9 +114,6 @@ PrintBoard PROC uses eax ebx ecx edx edi
 	mov edx, 500  ; y coordinate
 	mov ecx, 0
 
-	skip:
-		INVOKE Ellipse, holder, 100, 100, 150, 150
-		INVOKE Ellipse, holder, 200, 200, 250, 250
 
 	DonePrinting:
 		ret
