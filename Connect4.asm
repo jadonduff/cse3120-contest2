@@ -135,7 +135,22 @@ PrintBoard PROC uses eax ebx ecx edx edi
 		jmp cleanup
 
 		skipa:
+			cmp board[ecx],'B'
+			jne cleanup
 
+				add ebx, 50
+				mov holdX, ebx
+				sub ebx, 50
+
+				add edx, 50
+				mov holdY, edx
+				sub edx, 50
+
+			push ecx
+			push edx
+			INVOKE Ellipse, holder, ebx, edx, holdX, holdY
+			pop edx
+			pop ecx
 
 		cleanup:
 
