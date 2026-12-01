@@ -37,6 +37,16 @@ GreetText  BYTE "This is a test",0
 ps PAINTSTRUCT <>
 holder DWORD ?
 
+row BYTE 6
+cols Byte 7
+board BYTE 42 DUP (' '),'1','2','3','4','5','6','7'
+columnSeparator BYTE " | ", 0
+rowSeparator BYTE "  |   |   |   |   |   |"
+prompt BYTE "Enter a number...", 0
+awinsmsg BYTE "You Win!", 0
+bwinsmsg BYTE "You Lose.", 0
+drawmsg BYTE "Game ends in a draw...", 0
+
 ; Code is using WinMain instead of Main
 ; We are improving Connect 4, including using a window instead
 .code
