@@ -55,6 +55,21 @@ drawmsg BYTE "Game ends in a draw...", 0
 .code
 WinMain PROC
 
+		mov ecx, 0
+		mov board[ecx], 'B'
+		mov ecx, 2
+		mov board[ecx], 'B'
+		mov ecx, 3
+		mov board[ecx], 'B'
+		mov ecx, 4
+		mov board[ecx], 'B'
+		mov ecx, 6
+		mov board[ecx], 'B'
+		mov ecx, 7
+		mov board[ecx], 'B'
+		mov ecx, 8
+		mov board[ecx], 'B'
+
 ; Get a handle to the current process.
 	INVOKE GetModuleHandle, NULL
 	mov hInstance, eax
