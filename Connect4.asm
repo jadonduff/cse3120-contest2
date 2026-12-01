@@ -24,6 +24,7 @@ WM_PAINT = 000Fh
 BeginPaint PROTO, hWnd:DWORD, lpPaint:PTR PAINTSTRUCT
 EndPaint PROTO, hWnd:DWORD, lpPaint:PTR PAINTSTRUCT
 Ellipse PROTO STDCALL, :DWORD, :SDWORD, :SDWORD, :SDWORD, :SDWORD
+InvalidateRect PROTO STDCALL, :DWORD, :DWORD, :DWORD
 
 .data
 WindowName  BYTE "ASM Windows App",0
@@ -90,14 +91,22 @@ Exit_Program:
 	  INVOKE ExitProcess,0
 WinMain ENDP
 
+PrintBoard PROC
+	ret
+PrintBoard ENDP
+
 WinProc PROC,
 	hWnd:DWORD, localMsg:DWORD, wParam:DWORD, lParam:DWORD
 
-	.IF localMsg == WM_PAINT
+	.IF localMsg == WM_LBUTTONDOWN		; mouse button?
+		mov ecx, 0
+		mov board[ecx], 'A'
+		INVOKE InvalidateRect, hWnd, NULL, True
+		INVOKE UpdateWindow, hWnd
+	.ELSEIF localMsg == WM_PAINT
 		INVOKE BeginPaint, hWnd, ADDR ps
 		mov holder, eax
-		INVOKE Ellipse, holder, 100, 100, 150, 150
-		INVOKE Ellipse, holder, 200, 200, 250, 250
+		CALL PrintBoard
 		INVOKE EndPaint, hWnd, ADDR ps
 	.ELSE
 		INVOKE DefWindowProc, hWnd, localMsg, wParam, lParam
