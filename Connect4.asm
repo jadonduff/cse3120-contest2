@@ -35,6 +35,7 @@ hInstance DWORD ?
 GreetTitle BYTE "Main Window Active",0
 GreetText  BYTE "This is a test",0
 ps PAINTSTRUCT <>
+holder DWORD ?
 
 ; Code is using WinMain instead of Main
 ; We are improving Connect 4, including using a window instead
@@ -84,7 +85,9 @@ WinProc PROC,
 
 	.IF localMsg == WM_PAINT
 		INVOKE BeginPaint, hWnd, ADDR ps
-		INVOKE Ellipse, eax, 100, 100, 50, 50
+		mov holder, eax
+		INVOKE Ellipse, holder, 100, 100, 150, 150
+		INVOKE Ellipse, holder, 200, 200, 250, 250
 		INVOKE EndPaint, hWnd, ADDR ps
 	.ELSE
 		INVOKE DefWindowProc, hWnd, localMsg, wParam, lParam
