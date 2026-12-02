@@ -498,7 +498,27 @@ CheckDownRight PROC uses ebx ecx edx esi
 
 	cmp board[esi], 'B'
 	je incB
+	cmp board[esi], 'A'
+	jne endInc
 
+	;ax is used for division, so increment bl/bh
+	incA:
+	inc bl
+	jmp endInc
+
+	incB:
+	inc bh
+
+	endInc:
+
+	sub esi, 6 ;move to the cell diagonally down right
+	jc endCheck ;if carry flag is set, that indicates an underflow, so esi will no longer be a valid board cell
+	loop LR
+
+	endCheck:
+	mov ax, bx
+	ret
+CheckDownRight ENDP
 @
 
 WinProc PROC,
