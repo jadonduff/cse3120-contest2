@@ -519,6 +519,23 @@ CheckDownRight PROC uses ebx ecx edx esi
 	mov ax, bx
 	ret
 CheckDownRight ENDP
+
+CheckUp PROC uses esi ebx ecx edx
+	xor ax, ax
+
+	;starter index in esi
+	;check 4 cells
+	mov ecx, 4
+	LU:
+	;if the index is outside the board, immediately jump to the end
+	cmp esi, 41
+	ja endCheck
+	cmp board[esi], 'A'
+	je incA
+	cmp board[esi], 'B'
+	je incB
+	jmp endInc
+
 @
 
 WinProc PROC,
