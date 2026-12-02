@@ -459,6 +459,26 @@ CheckUpRight PROC uses ebx ecx edx esi
 
 	cmp board[esi], 'B'
 	je incB
+	cmp board[esi], 'A'
+	jne endInc
+
+	;ax is used for division, so increment bl/bh
+	incA:
+	inc bl
+	jmp endInc
+
+	incB:
+	inc bh
+
+	endInc:
+	add esi,8 ;move to the cell diagonally up
+	loop LR
+
+	endCheck:
+	mov ax, bx
+	ret
+CheckUpRight ENDP
+
 @
 
 WinProc PROC,
