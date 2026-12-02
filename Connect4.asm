@@ -157,6 +157,8 @@ UserMove PROC USES eax ebx ecx edx
 		jmp FindEmpty
 
 	EmptyCell:
+		cmp ecx, 41
+		ja UserMoveEnd
 		cmp		board[34+eax], ' '
 		jne		UserMoveEnd
 		mov board[ecx], dl
@@ -184,6 +186,8 @@ AIMove PROC USES eax ebx ecx edx
 			jmp FindEmpty
 
 		EmptyCell:
+			cmp ecx, 41
+			ja RepeatAIMoveReq
 			mov board[ecx], dl
 			mov ebx, ecx
 
