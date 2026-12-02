@@ -323,6 +323,25 @@ PrintBoard PROC uses eax ebx ecx edx edi
 		ret
 PrintBoard ENDP
 
+COMMENT @
+;Checks to see if either player has 4 in a row.
+;Returns a value in eax: A if player A has won, B if player B has won, and 0 if no player has won yet.
+HasWon PROC
+
+;Check if board is full
+mov		ecx, 7
+LoopCheckFull:
+	cmp board[34+ecx], ' '
+	je WinCheck ;board is not full
+	loop LoopCheckFull
+
+Draw:
+	call	ClrScr
+	mov		edx, OFFSET drawmsg
+	call	WriteString
+	mov		eax, 5000
+@
+
 WinProc PROC,
 	hWnd:DWORD, localMsg:DWORD, wParam:DWORD, lParam:DWORD
 
