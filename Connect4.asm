@@ -47,6 +47,7 @@ holdX DWORD ?
 holdY DWORD ?
 hPen DWORD ?
 curMove BYTE 1
+playerTarget BYTE 9
 
 row BYTE 6
 cols Byte 7
@@ -150,6 +151,11 @@ Message_Loop:
 	call AIMove
 	skipAIMove:
 
+	cmp curMove, 0
+	jne skipUserMove
+	call UserMove
+	skipUserMove:
+
 	INVOKE DispatchMessage, ADDR msg
     jmp Message_Loop
 
@@ -158,7 +164,16 @@ Exit_Program:
 	  INVOKE ExitProcess,0
 WinMain ENDP
 
+UserMove PROC USES eax ebx ecx edx
+	; Check if valid move
 
+
+		mov playerTarget, 9h
+		mov curMove, 1
+
+	UserMoveEnd:
+	ret
+UserMove ENDP
 
 AIMove PROC USES eax ebx ecx edx
 	RepeatAIMoveReq:
@@ -317,6 +332,7 @@ WinProc PROC,
 		mov board[ecx], 'A'
 		mov ecx, 16
 		mov board[ecx], 'A'
+		mov playerTarget, 4h
 		INVOKE InvalidateRect, hWnd, NULL, True
 		INVOKE UpdateWindow, hWnd
 	.ELSEIF localMsg == WM_PAINT
