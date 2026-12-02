@@ -323,7 +323,6 @@ PrintBoard PROC uses eax ebx ecx edx edi
 		ret
 PrintBoard ENDP
 
-COMMENT @
 ;Checks to see if either player has 4 in a row.
 ;Returns a value in eax: A if player A has won, B if player B has won, and 0 if no player has won yet.
 HasWon PROC
@@ -549,7 +548,7 @@ CheckUp PROC uses esi ebx ecx edx
 	endCheck:
 	ret
 CheckUp ENDP
-@
+
 
 WinProc PROC,
 	hWnd:DWORD, localMsg:DWORD, wParam:DWORD, lParam:DWORD
