@@ -419,6 +419,26 @@ CheckRight PROC uses esi ebx ecx edx
 
 	cmp board[esi], 'B'
 	je incB
+	cmp board[esi], 'A'
+	jne endInc
+
+	;ax is used for division, so increment bl/bh
+	incA:
+	inc bl
+	jmp endInc
+
+	incB:
+	inc bh
+
+	endInc:
+	inc esi
+	loop LR
+
+	endCheck:
+	mov ax, bx
+	ret
+
+CheckRight ENDP
 @
 
 WinProc PROC,
