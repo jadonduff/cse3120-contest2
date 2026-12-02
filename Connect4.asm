@@ -340,6 +340,26 @@ Draw:
 	mov		edx, OFFSET drawmsg
 	call	WriteString
 	mov		eax, 5000
+	;call	Delay
+	;exit
+
+;Check for 4 in a row from each cell
+WinCheck:
+mov		ecx, 0
+
+LoopCheckWin:
+	mov		esi, ecx
+
+	call	CheckRight
+	cmp		al, 4
+	je		AWins
+	cmp		ah, 4
+	je		BWins
+
+	call	CheckUp
+	cmp		al, 4
+	je		AWins
+	cmp		ah, 4
 @
 
 WinProc PROC,
