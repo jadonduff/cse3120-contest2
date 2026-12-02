@@ -78,6 +78,7 @@ GetUserMove PROC USES edx
 
 GetUserMove ENDP
 
+;Currently, the AI just picks a random column to place its piece in. This will be replaced with minimax.
 GetAIMove PROC
 	mov		eax, 7
 	Call	RandomRange
@@ -86,6 +87,18 @@ GetAIMove PROC
 	ret
 
 GetAIMove ENDP
+
+;Params: Board to score
+;Returns an int representing how favorable the score is for player A (the score for player B is the negation of the score for player A)
+ScoreBoard PROC
+
+ScoreBoard ENDP
+
+;Params: Board to score, the remaining depth, maximizing (a boolean telling us if we should look for the max or min score based on whose perspective we look from)
+;Returns the column that gives the best worst-case outcome
+Minimax PROC
+
+Minimax ENDP
 
 WinMain PROC
 

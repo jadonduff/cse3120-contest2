@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Win32" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Connect 4 v2/Connect 4 v2.vcxproj" Id="9bf3ff85-00e9-4dbc-b3c1-612ef712c177" />
+</Solution>
