@@ -46,12 +46,12 @@ holder DWORD ?
 holdX DWORD ?
 holdY DWORD ?
 hPen DWORD ?
-curMove BYTE 1
+curMove BYTE 0
 playerTarget BYTE 9
 
 row BYTE 6
 cols Byte 7
-board BYTE 42 DUP (' '),'1','2','3','4','5','6','7'
+board BYTE 42 DUP (' ')
 columnSeparator BYTE " | ", 0
 rowSeparator BYTE "  |   |   |   |   |   |"
 prompt BYTE "Enter a number...", 0
@@ -136,6 +136,8 @@ Exit_Program:
 WinMain ENDP
 
 UserMove PROC USES eax ebx ecx edx
+	xor edx, edx
+	mov dl, 'A'
 	; Check if valid move
 	xor eax, eax
 	mov al, playerTarget
@@ -156,7 +158,6 @@ UserMove PROC USES eax ebx ecx edx
 	EmptyCell:
 		cmp		board[34+eax], ' '
 		jne		UserMoveEnd
-		mov dl, 'B'
 		mov board[ecx], dl
 
 		mov playerTarget, 9h
@@ -169,7 +170,8 @@ UserMove ENDP
 AIMove PROC USES eax ebx ecx edx
 	RepeatAIMoveReq:
 		sub ecx, 1
-		mov dl, 'A'
+		xor edx, edx
+		mov dl, 'B'
 
 		call GetAIMove
 	
@@ -185,8 +187,7 @@ AIMove PROC USES eax ebx ecx edx
 
 		cmp		board[34+eax], ' '
 		jne		RepeatAIMoveReq
-	mov dl, 0
-	mov curMove, dl
+	mov curMove, 0
 	ret
 AIMove ENDP
 
