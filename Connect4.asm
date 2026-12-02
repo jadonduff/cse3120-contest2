@@ -327,9 +327,26 @@ WinProc PROC,
 	hWnd:DWORD, localMsg:DWORD, wParam:DWORD, lParam:DWORD
 
 	.IF localMsg == WM_LBUTTONDOWN		; mouse button?
-		mov playerTarget, 4h
+		push eax
+		mov eax, lParam
+		; ax has x coord
+		mov playerTarget, 9h  ; start off invalid
+		cmp ax, 45
+		jl doneComparing
+		mov playerTarget, 0
+		cmp ax, 105
+		jl doneComparing
+		mov playerTarget, 1
+		cmp ax, 165
+		jl doneComparing
+		mov playerTarget, 2
+		cmp ax, 225
+		jl doneComparing
+
+		doneComparing:
 		INVOKE InvalidateRect, hWnd, NULL, True
 		INVOKE UpdateWindow, hWnd
+		pop eax
 	.ELSEIF localMsg == WM_PAINT
 		INVOKE BeginPaint, hWnd, ADDR ps
 		mov holder, eax
