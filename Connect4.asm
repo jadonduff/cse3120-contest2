@@ -319,10 +319,6 @@ WinProc PROC,
 	hWnd:DWORD, localMsg:DWORD, wParam:DWORD, lParam:DWORD
 
 	.IF localMsg == WM_LBUTTONDOWN		; mouse button?
-		mov ecx, 27
-		mov board[ecx], 'A'
-		mov ecx, 16
-		mov board[ecx], 'A'
 		mov playerTarget, 4h
 		INVOKE InvalidateRect, hWnd, NULL, True
 		INVOKE UpdateWindow, hWnd
