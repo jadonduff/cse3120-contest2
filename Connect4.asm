@@ -342,6 +342,19 @@ WinProc PROC,
 		mov playerTarget, 2
 		cmp ax, 225
 		jl doneComparing
+		mov playerTarget, 3
+		cmp ax, 285
+		jl doneComparing
+		mov playerTarget, 4
+		cmp ax, 345
+		jl doneComparing
+		mov playerTarget, 5
+		cmp ax, 405
+		jl doneComparing
+		mov playerTarget, 6
+		cmp ax, 465
+		jl doneComparing
+		mov playerTarget, 9h
 
 		doneComparing:
 		INVOKE InvalidateRect, hWnd, NULL, True
