@@ -48,6 +48,7 @@ holdY DWORD ?
 hPen DWORD ?
 curMove BYTE 0
 playerTarget BYTE 9
+needsRender BYTE 0
 
 row BYTE 6
 cols Byte 7
@@ -160,8 +161,9 @@ UserMove PROC USES eax ebx ecx edx
 		jne		UserMoveEnd
 		mov board[ecx], dl
 
-		mov playerTarget, 9h
+		mov playerTarget, 9
 		mov curMove, 1
+		mov needsRender, 1
 
 	UserMoveEnd:
 	ret
@@ -188,6 +190,7 @@ AIMove PROC USES eax ebx ecx edx
 		cmp		board[34+eax], ' '
 		jne		RepeatAIMoveReq
 	mov curMove, 0
+	mov needsRender, 1
 	ret
 AIMove ENDP
 
@@ -329,10 +332,23 @@ WinProc PROC,
 		CALL PrintGrid
 		CALL PrintBoard
 		INVOKE EndPaint, hWnd, ADDR ps
+
+		cmp needsRender, 1
+		jne Winprocskip
+		INVOKE InvalidateRect, hWnd, NULL, True
+		INVOKE UpdateWindow, hWnd
+		mov needsRender, 0
 	.ELSE
 		INVOKE DefWindowProc, hWnd, localMsg, wParam, lParam
+
+		cmp needsRender, 1
+		jne Winprocskip
+		INVOKE InvalidateRect, hWnd, NULL, True
+		INVOKE UpdateWindow, hWnd
+		mov needsRender, 0
 	.ENDIF
 
+	Winprocskip:
     ret
 
 WinProc ENDP
