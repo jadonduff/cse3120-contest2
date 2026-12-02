@@ -166,7 +166,27 @@ WinMain ENDP
 
 UserMove PROC USES eax ebx ecx edx
 	; Check if valid move
+	xor eax, eax
+	mov al, playerTarget
+	cmp eax, 0
+	jl UserMoveEnd
+	cmp eax, 7
+	jg UserMoveEnd
 
+	xor ecx, ecx
+	mov ecx, eax
+
+	FindEmpty:
+		cmp board[ecx], ' '
+		je EmptyCell
+		add ecx, 7
+		jmp FindEmpty
+
+	EmptyCell:
+		cmp		board[34+eax], ' '
+		jne		UserMoveEnd
+		mov dl, 'B'
+		mov board[ecx], dl
 
 		mov playerTarget, 9h
 		mov curMove, 1
