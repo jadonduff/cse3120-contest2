@@ -49,6 +49,11 @@ hPen DWORD ?
 curMove BYTE 0
 playerTarget BYTE 9
 needsRender BYTE 0
+winner BYTE 0
+captionWin BYTE "You Win",0
+infoMsgWin BYTE "Congratulations, you have won!",0
+captionLose BYTE "You Lose",0
+infoMsgLose BYTE "You have lost to the AI.",0
 
 row BYTE 6
 cols Byte 7
@@ -118,6 +123,17 @@ Message_Loop:
 	  jmp Exit_Program
 	.ENDIF
 	; Relay the message to the program's WinProc.
+
+	cmp winner, 1
+	jne CheckAIWin
+	INVOKE MessageBox, NULL, ADDR infoMsgWin, ADDR captionWin, MB_ICONINFORMATION + MB_DEFBUTTON2
+	exit
+	CheckAIWin:
+	cmp winner, 2
+	jne StillPlaying
+	INVOKE MessageBox, NULL, ADDR infoMsgLose, ADDR captionLose, MB_ICONINFORMATION + MB_DEFBUTTON2
+	exit
+	StillPlaying:
 	cmp curMove, 1
 	jne skipAIMove
 	call AIMove
