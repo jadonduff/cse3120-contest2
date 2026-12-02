@@ -46,6 +46,7 @@ holder DWORD ?
 holdX DWORD ?
 holdY DWORD ?
 hPen DWORD ?
+curMove BYTE 1
 
 row BYTE 6
 cols Byte 7
@@ -80,6 +81,8 @@ GetAIMove PROC
 GetAIMove ENDP
 
 WinMain PROC
+
+		call	Randomize
 
 		mov ecx, 0
 		mov board[ecx], 'B'
@@ -142,12 +145,26 @@ Message_Loop:
 	  jmp Exit_Program
 	.ENDIF
 	; Relay the message to the program's WinProc.
+	cmp curMove, 1
+	jne skipAIMove
+	call AIMove
+	skipAIMove:
+
 	INVOKE DispatchMessage, ADDR msg
     jmp Message_Loop
+
 
 Exit_Program:
 	  INVOKE ExitProcess,0
 WinMain ENDP
+
+
+
+AIMove PROC USES eax ebx ecx edx
+
+	ret
+AIMove ENDP
+
 
 PrintGrid PROC
 	INVOKE CreatePen, PS_SOLID, 1, 00000000h
