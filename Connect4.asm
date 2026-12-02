@@ -85,22 +85,6 @@ WinMain PROC
 
 		call	Randomize
 
-		mov ecx, 0
-		mov board[ecx], 'B'
-		mov ecx, 1
-		mov board[ecx], 'B'
-		mov ecx, 2
-		mov board[ecx], 'B'
-		mov ecx, 3
-		mov board[ecx], 'B'
-		mov ecx, 4
-		mov board[ecx], 'B'
-		mov ecx, 5
-		mov board[ecx], 'B'
-		mov ecx, 6
-		mov board[ecx], 'B'
-		mov ecx, 7
-
 ; Get a handle to the current process.
 	INVOKE GetModuleHandle, NULL
 	mov hInstance, eax
