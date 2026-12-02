@@ -161,7 +161,26 @@ WinMain ENDP
 
 
 AIMove PROC USES eax ebx ecx edx
+	RepeatAIMoveReq:
+		sub ecx, 1
+		mov dl, 'A'
 
+		call GetAIMove
+	
+		FindEmpty:
+			cmp board[ecx], ' '
+			je EmptyCell
+			add ecx, 7
+			jmp FindEmpty
+
+		EmptyCell:
+			mov board[ecx], dl
+			mov ebx, ecx
+
+		cmp		board[34+eax], ' '
+		jne		RepeatAIMoveReq
+	mov dl, 0
+	mov curMove, dl
 	ret
 AIMove ENDP
 
