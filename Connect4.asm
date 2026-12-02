@@ -341,7 +341,7 @@ PrintBoard ENDP
 
 ;Checks to see if either player has 4 in a row.
 ;Returns a value in eax: A if player A has won, B if player B has won, and 0 if no player has won yet.
-HasWon PROC
+HasWon PROC USES eax ebx ecx edx esi
 
 ;Check if board is full
 mov		ecx, 7
@@ -396,20 +396,12 @@ LoopCheckWin:
 	jmp		LoopCheckWin
 	
 	AWins:
-		call	ClrScr
-		mov		edx, OFFSET awinsmsg
-		call	WriteString
-		mov		eax, 5000
-		call	Delay
-		exit
+		mov winner, 1
+		ret
 
 	BWins:
-		call	ClrScr
-		mov		edx, OFFSET bwinsmsg
-		call	WriteString
-		mov		eax, 5000
-		call	Delay
-		exit
+		mov winner, 2
+		ret
 
 	LoopCheckWinDone:
 		ret
@@ -614,6 +606,7 @@ WinProc PROC,
 		jne Winprocskip
 		INVOKE InvalidateRect, hWnd, NULL, True
 		INVOKE UpdateWindow, hWnd
+		call HasWon
 		mov needsRender, 0
 	.ELSE
 		INVOKE DefWindowProc, hWnd, localMsg, wParam, lParam
@@ -622,6 +615,7 @@ WinProc PROC,
 		jne Winprocskip
 		INVOKE InvalidateRect, hWnd, NULL, True
 		INVOKE UpdateWindow, hWnd
+		call HasWon
 		mov needsRender, 0
 	.ENDIF
 
