@@ -379,7 +379,26 @@ LoopCheckWin:
 
 	inc		ecx
 	jmp		LoopCheckWin
+	
+	AWins:
+		call	ClrScr
+		mov		edx, OFFSET awinsmsg
+		call	WriteString
+		mov		eax, 5000
+		call	Delay
+		exit
 
+	BWins:
+		call	ClrScr
+		mov		edx, OFFSET bwinsmsg
+		call	WriteString
+		mov		eax, 5000
+		call	Delay
+		exit
+
+	LoopCheckWinDone:
+		ret
+HasWon ENDP
 @
 
 WinProc PROC,
