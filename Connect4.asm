@@ -100,19 +100,6 @@ WinMain PROC
 		mov ecx, 6
 		mov board[ecx], 'B'
 		mov ecx, 7
-		mov board[ecx], 'B'
-		mov ecx, 8
-		mov board[ecx], 'B'
-		mov ecx, 20
-		mov board[ecx], 'B'
-		mov ecx, 30
-		mov board[ecx], 'B'
-		mov ecx, 40
-		mov board[ecx], 'B'
-		mov ecx, 41
-		mov board[ecx], 'B'
-		mov ecx, 42
-		mov board[ecx], 'B'
 
 ; Get a handle to the current process.
 	INVOKE GetModuleHandle, NULL
