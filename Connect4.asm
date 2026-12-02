@@ -535,7 +535,20 @@ CheckUp PROC uses esi ebx ecx edx
 	cmp board[esi], 'B'
 	je incB
 	jmp endInc
+	incA:
+	inc al
+	jmp endInc
 
+	incB:
+	inc ah
+
+	endInc:
+	add esi, 7
+	loop LU
+
+	endCheck:
+	ret
+CheckUp ENDP
 @
 
 WinProc PROC,
