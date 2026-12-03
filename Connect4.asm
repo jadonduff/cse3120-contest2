@@ -58,6 +58,7 @@ infoMsgLose BYTE "You have lost to the AI.",0
 row BYTE 6
 cols Byte 7
 board BYTE 42 DUP (' ')
+tempBoard BYTE 42 DUP (' ') ;for modifying during minimax
 columnSeparator BYTE " | ", 0
 rowSeparator BYTE "  |   |   |   |   |   |"
 prompt BYTE "Enter a number...", 0
@@ -88,13 +89,23 @@ GetAIMove PROC
 
 GetAIMove ENDP
 
-;Params: Board to score
-;Returns an int representing how favorable the score is for player A (the score for player B is the negation of the score for player A)
-ScoreBoard PROC
+;Params: OFFSET of the board to score
+;Returns (in EAX) an int representing how favorable the score is for player A (the score for player B is the negation of the score for player A)
+ScoreBoard PROC uses ECX
+
+	xor eax, eax ;set the current score to zero
+	mov ecx, 42 ;we want to check all cells in the board
+	CheckBoard:
+	;use the helper check functions to find how many places we have 2/3/4 in a row and adjust the score accordingly
+	;any time player A has 2 in a row, we add 5 to the score
+	;any time player A has 3 in a row, we add 50 to the score
+	;any time player A has 4 in a row, we add 5000 to the score (since winning is always the best option)
+	;any time player B meets one of the above conditions, we subtract that amount from the score
+
 
 ScoreBoard ENDP
 
-;Params: Board to score, the remaining depth, maximizing (a boolean telling us if we should look for the max or min score based on whose perspective we look from)
+;Params: OFFSET of the board to score, the remaining depth, maximizing (a boolean telling us if we should look for the max or min score based on whose perspective we look from)
 ;Returns the column that gives the best worst-case outcome
 Minimax PROC
 
