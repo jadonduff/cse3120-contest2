@@ -1,6 +1,6 @@
 # cse3120-contest2
 
-The Irvine library is required to run connect4.asm. Ensure you have the library downloaded and configured properly.
+The Irvine library is required to run Connect4.asm. Ensure you have the library downloaded and configured properly.
 
 To compile: move the Connect4.asm file into Visual Studio and go to Build > Build Solution. Then, you can Run and Debug the project.
 
