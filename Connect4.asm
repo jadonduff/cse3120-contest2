@@ -165,6 +165,21 @@ adjustScore PROC
 
 	endCheckA:
 	;now check all the same conditions but for player B and instead of adding to eax, subtract from eax.
+	check2B:
+		cmp ah, 2
+		jne check3B
+
+		;if player B has two pieces, check if the other two cells are empty
+		cmp al, 0
+		jne check3B
+		;if they are empty, we can sub 10 from eax.
+		add eax, 10
+
+	check3B:
+
+	check4B:
+
+	endCheckB:
 
 adjustScore ENDP
 
