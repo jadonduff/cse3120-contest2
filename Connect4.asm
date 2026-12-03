@@ -112,12 +112,22 @@ ScoreBoard ENDP
 
 ;helper method that copies the current board into tempBoard so that ScoreBoard/Minimax can safely modify board
 SaveBoardToTemp PROC uses ecx esi edi
-
+	mov ecx, LENGTHOF board
+	mov esi, OFFSET board ;the original board is our source to copy from
+	mov edi, OFFSET tempBoard ;the temp board is our destination to copy to
+	cld ;clear the direction flag so that we copy forward
+	rep movsb ;move one byte at a time from board to tempBoard
+	ret
 SaveBoardToTemp ENDP
 
 ;helper method that restores the current board by copying from tempBoard so that ScoreBoard/Minimax can safely modify board
 RestoreBoardFromTemp PROC uses ecx esi edi
-
+	mov ecx, LENGTHOF board
+	mov esi, OFFSET tempBoard ;the tempBoard is our source to copy from
+	mov edi, OFFSET board ;the original board is our destination to copy to
+	cld ;clear the direction flag so that we copy forward
+	rep movsb ;move one byte at a time from tempBoard to board
+	ret
 RestoreBoardFromTemp ENDP
 
 ;Params: OFFSET of the board to score, the remaining depth, maximizing (a boolean telling us if we should look for the max or min score based on whose perspective we look from)
