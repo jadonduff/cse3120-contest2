@@ -89,7 +89,7 @@ GetAIMove PROC uses eax
 	;set the baseline score to a large negative number
 	mov eax, -9999
 	;and push a dummy column on the stack
-	push 1
+	push 0
 
 	mov ecx, 7
 	testMoves:
@@ -105,17 +105,20 @@ GetAIMove PROC uses eax
 		;then score the resulting board
 		call ScoreBoard
 
-		;if the resulting score (in ebx) is greater than the current score (in eax), we update the current score and record the column by pushing it to the stack
+		;The ai wants to get the lowest score because player B is "rewarded" with negative points
+		;if the resulting score (in ebx) is less than the current score (in eax), we update the current score and record the column by pushing it to the stack
 		cmp ebx, eax
-		jl loopTest
+		jg loopTest
 
 		mov eax, ebx
+		add esp, 4 ;remove the old value from the stack
 		push ecx
 
 
 	loopTest:
 	loop testMoves
 	pop ecx ;put the column into ecx and return
+	call RestoreBoardFromTemp
 	ret
 
 GetAIMove ENDP
@@ -133,6 +136,7 @@ TestMove PROC uses esi
 	makeMove:
 	mov board[esi], dl
 
+	ret
 TestMove ENDP
 
 ;Params: OFFSET of the board to score
