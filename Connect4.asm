@@ -157,9 +157,14 @@ adjustScore PROC
 		add eax, 75
 
 	check4A:
+		cmp al, 4
+		jne endCheckA
 
+		;if player A controls 4/4 cells, they win and should recieve 5000 points
+		add eax, 5000
 
 	endCheckA:
+	;now check all the same conditions but for player B and instead of adding to eax, subtract from eax.
 
 adjustScore ENDP
 
