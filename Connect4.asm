@@ -434,6 +434,10 @@ PrintGrid PROC
 	INVOKE LineTo, holder, 405, 455
 	INVOKE MoveToEx, holder, 465, 50, 0
 	INVOKE LineTo, holder, 465, 455
+	INVOKE MoveToEx, holder, 45, 50, 0
+	INVOKE LineTo, holder, 465, 50
+	INVOKE MoveToEx, holder, 45, 455, 0
+	INVOKE LineTo, holder, 465, 455
 
 	ret
 PrintGrid ENDP
