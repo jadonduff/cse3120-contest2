@@ -173,14 +173,27 @@ adjustScore PROC
 		cmp al, 0
 		jne check3B
 		;if they are empty, we can sub 10 from eax.
-		add eax, 10
+		sub eax, 10
 
 	check3B:
+		cmp ah, 3
+		jne check4B
 
+		;if player B has three pieces, check if the other two cells are empty
+		cmp al, 0
+		jne check4B
+		;if they are empty, we can sub 75 from eax.
+		sub eax, 75
 	check4B:
+		cmp ah, 4
+		jne endCheckB
+
+		;if player B has 4 pieces, they win and should receive -5000 points
+		sub eax, 5000
 
 	endCheckB:
-
+	
+	ret
 adjustScore ENDP
 
 
