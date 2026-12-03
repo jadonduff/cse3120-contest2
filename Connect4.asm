@@ -91,7 +91,7 @@ GetAIMove ENDP
 
 ;Params: OFFSET of the board to score
 ;Returns (in EAX) an int representing how favorable the score is for player A (the score for player B is the negation of the score for player A)
-ScoreBoard PROC uses ECX
+ScoreBoard PROC uses ecx esi
 
 	xor eax, eax ;set the current score to zero
 	mov ecx, 42 ;we want to check all cells in the board
@@ -101,9 +101,24 @@ ScoreBoard PROC uses ECX
 	;any time player A has 3 in a row, we add 50 to the score
 	;any time player A has 4 in a row, we add 5000 to the score (since winning is always the best option)
 	;any time player B meets one of the above conditions, we subtract that amount from the score
+	mov esi, ecx
+	call CheckRight
+	call CheckUp
+	call CheckUpRight
+	call CheckDownRight
 
 
 ScoreBoard ENDP
+
+;helper method that copies the current board into tempBoard so that ScoreBoard/Minimax can safely modify board
+SaveBoardToTemp PROC uses ecx esi edi
+
+SaveBoardToTemp ENDP
+
+;helper method that restores the current board by copying from tempBoard so that ScoreBoard/Minimax can safely modify board
+RestoreBoardFromTemp PROC uses ecx esi edi
+
+RestoreBoardFromTemp ENDP
 
 ;Params: OFFSET of the board to score, the remaining depth, maximizing (a boolean telling us if we should look for the max or min score based on whose perspective we look from)
 ;Returns the column that gives the best worst-case outcome
