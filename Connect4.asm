@@ -79,7 +79,8 @@ GetUserMove PROC USES edx
 
 GetUserMove ENDP
 
-;Currently, the AI just picks a random column to place its piece in. This will be replaced with minimax.
+;Currently, the AI just picks the best column looking only 1 move into the future. This will be replaced with minimax.
+;Returns the column in ecx
 GetAIMove PROC uses eax
 
 	call SaveBoardToTemp ;save the board to tempBoard
@@ -87,19 +88,34 @@ GetAIMove PROC uses eax
 	;Test each possible move in col 1-7 and score that board. Return the column that yields the highest scoring board.
 	;set the baseline score to a large negative number
 	mov eax, -9999
+	;and push a dummy column on the stack
+	push 1
 
 	mov ecx, 7
 	testMoves:
+		call RestoreBoardFromTemp ;reset the board before testing a different move
 		cmp board[34 + ecx], ' '
 		jne loopTest ;if the column is full we can't check it
 
+		;if the column is not full, we can test the move
+		mov esi, ecx
+		mov edx, 'B'
+		call TestMove
 
+		;then score the resulting board
+		call ScoreBoard
 
+		;if the resulting score (in ebx) is greater than the current score (in eax), we update the current score and record the column by pushing it to the stack
+		cmp ebx, eax
+		jl loopTest
+
+		mov eax, ebx
+		push ecx
 
 
 	loopTest:
 	loop testMoves
-
+	pop ecx ;put the column into ecx and return
 	ret
 
 GetAIMove ENDP
