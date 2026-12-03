@@ -82,6 +82,8 @@ GetUserMove ENDP
 ;Currently, the AI just picks a random column to place its piece in. This will be replaced with minimax.
 GetAIMove PROC uses eax
 
+	call SaveBoardToTemp ;save the board to tempBoard
+
 	;Test each possible move in col 1-7 and score that board. Return the column that yields the highest scoring board.
 	;set the baseline score to a large negative number
 	mov eax, -9999
@@ -101,6 +103,17 @@ GetAIMove PROC uses eax
 	ret
 
 GetAIMove ENDP
+
+
+;Takes a column to move in edx. Assumes that the column number is between 1-7 and that the column is not full
+TestMove PROC
+	findEmpty:
+	cmp board[edx], ' '
+	je makeMove
+
+	makeMove:
+
+TestMove ENDP
 
 ;Params: OFFSET of the board to score
 ;Returns (in EBX) an int representing how favorable the score is for player A (the score for player B is the negation of the score for player A)
