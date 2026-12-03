@@ -137,17 +137,24 @@ ScoreBoard ENDP
 ;takes param ax where al is the # of player A pieces in that group and ah is the # of player B pieces in that group
 adjustScore PROC
 	check2A:
-	cmp al, 2
-	jne check3A
+		cmp al, 2
+		jne check3A
 
-	;if player A has two pieces, check if the other two cells are empty
-	cmp ah, 0
-	jne check3A
-	;if they are empty, we can add 10 to eax.
-	add eax, 10
+		;if player A has two pieces, check if the other two cells are empty
+		cmp ah, 0
+		jne check3A
+		;if they are empty, we can add 10 to eax.
+		add eax, 10
 
 	check3A:
+		cmp al, 3
+		jne check4A
 
+		;if playerA has three pieces, check if the other cell is empty
+		cmp ah, 0
+		jne check4A
+		;if it is empty, we add 75 to eax
+		add eax, 75
 
 	check4A:
 
