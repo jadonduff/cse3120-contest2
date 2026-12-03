@@ -81,13 +81,13 @@ GetUserMove ENDP
 
 ;Currently, the AI just picks the best column looking only 1 move into the future. This will be replaced with minimax.
 ;Returns the column in ecx
-GetAIMove PROC uses eax
+GetAIMove PROC uses eax edx
 
 	call SaveBoardToTemp ;save the board to tempBoard
 
 	;Test each possible move in col 1-7 and score that board. Return the column that yields the highest scoring board.
-	;set the baseline score to a large negative number
-	mov eax, -9999
+	;set the baseline score to a large number (the AI wants to prioritize small/negative scores)
+	mov eax, 9999
 	;and push a dummy column on the stack
 	push 0
 
@@ -102,7 +102,7 @@ GetAIMove PROC uses eax
 		mov edx, 'B'
 		call TestMove
 
-		;then score the resulting board
+		;then score the resulting board (result in ebx)
 		call ScoreBoard
 
 		;The ai wants to get the lowest score because player B is "rewarded" with negative points
@@ -111,8 +111,8 @@ GetAIMove PROC uses eax
 		jg loopTest
 
 		mov eax, ebx
-		add esp, 4 ;remove the old value from the stack
-		push ecx
+		pop edx ;throw away the old column in an unused register
+		push ecx ;push the current column (which gave a good score) onto the stack
 
 
 	loopTest:
@@ -139,9 +139,8 @@ TestMove PROC uses esi
 	ret
 TestMove ENDP
 
-;Params: OFFSET of the board to score
-;Returns (in EBX) an int representing how favorable the score is for player A (the score for player B is the negation of the score for player A)
-ScoreBoard PROC uses eax ecx esi 
+;Returns (in EBX) an int representing how favorable the score is for each player. Player A receives positive values as rewards while player B receives negative values
+ScoreBoard PROC uses eax ecx esi
 
 	xor eax, eax
 	xor ebx, ebx ;set the current score to zero
@@ -392,26 +391,12 @@ UserMove PROC USES eax ebx ecx edx
 UserMove ENDP
 
 AIMove PROC USES eax ebx ecx edx
-	RepeatAIMoveReq:
-		xor edx, edx
-		mov dl, 'B'
+	call GetAIMOVE
+	mov esi, ecx ;column returned by GetAIMove
+	mov edx, 'B' ;player piece
 
-		call GetAIMove
-	
-		FindEmpty:
-			cmp board[ecx], ' '
-			je EmptyCell
-			add ecx, 7
-			jmp FindEmpty
+	call TestMove
 
-		EmptyCell:
-			cmp ecx, 41
-			ja RepeatAIMoveReq
-			mov board[ecx], dl
-			mov ebx, ecx
-
-		cmp		board[34+eax], ' '
-		jne		RepeatAIMoveReq
 	mov curMove, 0
 	mov needsRender, 1
 	ret
