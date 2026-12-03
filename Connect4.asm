@@ -434,10 +434,18 @@ PrintGrid PROC
 	INVOKE LineTo, holder, 405, 455
 	INVOKE MoveToEx, holder, 465, 50, 0
 	INVOKE LineTo, holder, 465, 455
-	INVOKE MoveToEx, holder, 45, 50, 0
-	INVOKE LineTo, holder, 465, 50
 	INVOKE MoveToEx, holder, 45, 455, 0
 	INVOKE LineTo, holder, 465, 455
+
+	INVOKE CreatePen, PS_SOLID, 45, 00000000h
+	mov hPen, eax
+
+	INVOKE SelectObject, holder, hPen
+
+	INVOKE MoveToEx, holder, 25, 0, 0
+	INVOKE LineTo, holder, 25, 500
+	INVOKE MoveToEx, holder, 485, 0, 0
+	INVOKE LineTo, holder, 485, 500
 
 	ret
 PrintGrid ENDP
