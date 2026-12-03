@@ -83,7 +83,6 @@ GetUserMove ENDP
 GetAIMove PROC
 	mov		eax, 7
 	Call	RandomRange
-	inc		eax
 	mov		ecx, eax
 	ret
 
@@ -116,12 +115,14 @@ ScoreBoard PROC uses ecx esi
 
 	mov ecx, 42 ;we want to check all cells in the board
 	CheckBoard:
-	;use the helper check functions to find how many places we have 2/3/4 in a row and adjust the score accordingly
-	;any time player A has 2 in a row, we add 10 to the score
-	;any time player A has 3 in a row, we add 75 to the score
+	;use the helper check functions to check groups of 4
+	;any time player A has 2/4 and two empty spaces, we add 10 to the score
+	;any time player A has 3/4 and an empty space, we add 75 to the score
 	;any time player A has 4 in a row, we add 5000 to the score (since winning is always the best option)
 	;any time player B meets one of the above conditions, we subtract that amount from the score
 	mov esi, ecx
+	;Each of the helper functions takes a value in esi which is the starting cell to check from
+	;and returns a value in ax where al = # of Player A pieces and ah = # of Player B pieces.
 	call CheckRight
 	call CheckUp
 	call CheckUpRight
@@ -129,6 +130,21 @@ ScoreBoard PROC uses ecx esi
 
 
 ScoreBoard ENDP
+
+;takes param ax where al is the # of player A pieces in that group and ah is the # of player B pieces in that group
+adjustScore PROC
+	check2A:
+	cmp al, 2
+	jne check3A
+	;if player A has two pieces, check if the other two cells are empty
+	jne check3A
+	;if they are empty, we can add 10 to eax.
+	jmp endCheckA
+	check3A:
+	check4A:
+	endCheckA:
+
+adjustScore ENDP
 
 ;helper method that copies the current board into tempBoard so that ScoreBoard/Minimax can safely modify board
 SaveBoardToTemp PROC uses ecx esi edi
@@ -260,7 +276,6 @@ UserMove ENDP
 
 AIMove PROC USES eax ebx ecx edx
 	RepeatAIMoveReq:
-		sub ecx, 1
 		xor edx, edx
 		mov dl, 'B'
 
