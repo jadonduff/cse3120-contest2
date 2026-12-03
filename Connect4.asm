@@ -106,7 +106,13 @@ ScoreBoard PROC uses ecx esi
 		add eax, 2
 
 		testB:
-		
+		cmp board[esi], 'B'
+		jne endCenterLoop
+		sub eax, 2 ;if player B has a piece in the center we should subtract points
+
+		endCenterLoop:
+		add esi, 7
+		loop CheckCenter
 
 	mov ecx, 42 ;we want to check all cells in the board
 	CheckBoard:
