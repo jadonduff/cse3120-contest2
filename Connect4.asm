@@ -125,19 +125,32 @@ ScoreBoard PROC uses eax ecx esi
 	;Each of the helper functions takes a value in esi which is the starting cell to check from
 	;and returns a value in ax where al = # of Player A pieces and ah = # of Player B pieces.
 	call CheckRight
+	call adjustScore
 
 	call CheckUp
+	call adjustScore
 
 	call CheckUpRight
+	call adjustScore
 
 	call CheckDownRight
+	call adjustScore
 
+	;ebx has been adjusted for all appropriate groups starting from cell esi
+	loop CheckBoard
+
+	;now return with the score in ebx
+	ret
 
 ScoreBoard ENDP
 
 ;takes param ax where al is the # of player A pieces in that group and ah is the # of player B pieces in that group
 ;adjusts the score (in ebx) by the respective amount
 adjustScore PROC
+	;if no player has pieces in this group, jump to the end
+	cmp ax, 0
+	je endCheckB
+
 	check2A:
 		cmp al, 2
 		jne check3A
