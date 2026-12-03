@@ -124,8 +124,11 @@ ScoreBoard PROC uses ecx esi
 	;Each of the helper functions takes a value in esi which is the starting cell to check from
 	;and returns a value in ax where al = # of Player A pieces and ah = # of Player B pieces.
 	call CheckRight
+	
 	call CheckUp
+
 	call CheckUpRight
+
 	call CheckDownRight
 
 
@@ -136,15 +139,23 @@ adjustScore PROC
 	check2A:
 	cmp al, 2
 	jne check3A
+
 	;if player A has two pieces, check if the other two cells are empty
+	cmp ah, 0
 	jne check3A
 	;if they are empty, we can add 10 to eax.
-	jmp endCheckA
+	add eax, 10
+
 	check3A:
+
+
 	check4A:
+
+
 	endCheckA:
 
 adjustScore ENDP
+
 
 ;helper method that copies the current board into tempBoard so that ScoreBoard/Minimax can safely modify board
 SaveBoardToTemp PROC uses ecx esi edi
