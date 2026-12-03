@@ -89,10 +89,11 @@ GetAIMove PROC
 GetAIMove ENDP
 
 ;Params: OFFSET of the board to score
-;Returns (in EAX) an int representing how favorable the score is for player A (the score for player B is the negation of the score for player A)
-ScoreBoard PROC uses ecx esi
+;Returns (in EBX) an int representing how favorable the score is for player A (the score for player B is the negation of the score for player A)
+ScoreBoard PROC uses eax ecx esi 
 
-	xor eax, eax ;set the current score to zero
+	xor eax, eax
+	xor ebx, ebx ;set the current score to zero
 
 	;check the center column
 	;any piece in the center column counts for 2 points to encourage playing near the center
@@ -102,12 +103,12 @@ ScoreBoard PROC uses ecx esi
 		testA:
 		cmp board[esi], 'A'
 		jne testB
-		add eax, 2
+		add ebx, 2
 
 		testB:
 		cmp board[esi], 'B'
 		jne endCenterLoop
-		sub eax, 2 ;if player B has a piece in the center we should subtract points
+		sub ebx, 2 ;if player B has a piece in the center we should subtract points
 
 		endCenterLoop:
 		add esi, 7
@@ -124,7 +125,7 @@ ScoreBoard PROC uses ecx esi
 	;Each of the helper functions takes a value in esi which is the starting cell to check from
 	;and returns a value in ax where al = # of Player A pieces and ah = # of Player B pieces.
 	call CheckRight
-	
+
 	call CheckUp
 
 	call CheckUpRight
@@ -135,6 +136,7 @@ ScoreBoard PROC uses ecx esi
 ScoreBoard ENDP
 
 ;takes param ax where al is the # of player A pieces in that group and ah is the # of player B pieces in that group
+;adjusts the score (in ebx) by the respective amount
 adjustScore PROC
 	check2A:
 		cmp al, 2
@@ -144,7 +146,7 @@ adjustScore PROC
 		cmp ah, 0
 		jne check3A
 		;if they are empty, we can add 10 to eax.
-		add eax, 10
+		add ebx, 10
 
 	check3A:
 		cmp al, 3
@@ -154,14 +156,14 @@ adjustScore PROC
 		cmp ah, 0
 		jne check4A
 		;if it is empty, we add 75 to eax
-		add eax, 75
+		add ebx, 75
 
 	check4A:
 		cmp al, 4
 		jne endCheckA
 
 		;if player A controls 4/4 cells, they win and should recieve 5000 points
-		add eax, 5000
+		add ebx, 5000
 
 	endCheckA:
 	;now check all the same conditions but for player B and instead of adding to eax, subtract from eax.
@@ -173,7 +175,7 @@ adjustScore PROC
 		cmp al, 0
 		jne check3B
 		;if they are empty, we can sub 10 from eax.
-		sub eax, 10
+		sub ebx, 10
 
 	check3B:
 		cmp ah, 3
@@ -183,13 +185,13 @@ adjustScore PROC
 		cmp al, 0
 		jne check4B
 		;if they are empty, we can sub 75 from eax.
-		sub eax, 75
+		sub ebx, 75
 	check4B:
 		cmp ah, 4
 		jne endCheckB
 
 		;if player B has 4 pieces, they win and should receive -5000 points
-		sub eax, 5000
+		sub ebx, 5000
 
 	endCheckB:
 	
