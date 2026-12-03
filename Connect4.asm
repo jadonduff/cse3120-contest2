@@ -80,10 +80,24 @@ GetUserMove PROC USES edx
 GetUserMove ENDP
 
 ;Currently, the AI just picks a random column to place its piece in. This will be replaced with minimax.
-GetAIMove PROC
-	mov		eax, 7
-	Call	RandomRange
-	mov		ecx, eax
+GetAIMove PROC uses eax
+
+	;Test each possible move in col 1-7 and score that board. Return the column that yields the highest scoring board.
+	;set the baseline score to a large negative number
+	mov eax, -9999
+
+	mov ecx, 7
+	testMoves:
+		cmp board[34 + ecx], ' '
+		jne loopTest ;if the column is full we can't check it
+
+
+
+
+
+	loopTest:
+	loop testMoves
+
 	ret
 
 GetAIMove ENDP
