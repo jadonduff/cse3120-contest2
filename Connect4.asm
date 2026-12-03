@@ -105,13 +105,17 @@ GetAIMove PROC uses eax
 GetAIMove ENDP
 
 
-;Takes a column to move in edx. Assumes that the column number is between 1-7 and that the column is not full
-TestMove PROC
+;Takes a column to move in esi. Assumes that the column number is between 1-7 and that the column is not full
+;also takes a player piece (e.g 'A' or 'B' in edx)
+TestMove PROC uses esi
 	findEmpty:
-	cmp board[edx], ' '
+	cmp board[esi], ' '
 	je makeMove
+	add esi, 7
+	jmp findEmpty
 
 	makeMove:
+	mov board[esi], dl
 
 TestMove ENDP
 
