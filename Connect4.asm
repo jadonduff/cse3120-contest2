@@ -99,6 +99,7 @@ GetAIMove PROC uses eax edx
 
 		;if the column is not full, we can test the move
 		mov esi, ecx
+		dec esi ;to account for zero-based column indexing
 		mov edx, 'B'
 		call TestMove
 
@@ -118,13 +119,14 @@ GetAIMove PROC uses eax edx
 	loopTest:
 	loop testMoves
 	pop ecx ;put the column into ecx and return
+	dec ecx ;to convert to zero-based indexing
 	call RestoreBoardFromTemp
 	ret
 
 GetAIMove ENDP
 
 
-;Takes a column to move in esi. Assumes that the column number is between 1-7 and that the column is not full
+;Takes a column to move in esi. Assumes that the column number is between 0-6 and that the column is not full
 ;also takes a player piece (e.g 'A' or 'B' in edx)
 TestMove PROC uses esi
 	findEmpty:
@@ -147,7 +149,7 @@ ScoreBoard PROC uses eax ecx esi
 
 	;check the center column
 	;any piece in the center column counts for 2 points to encourage playing near the center
-	mov ecx, 7
+	mov ecx, 6
 	mov esi, 3 ;start with row 0 col 3, then check row 1 col 3, etc
 	CheckCenter:
 		testA:
@@ -170,8 +172,15 @@ ScoreBoard PROC uses eax ecx esi
 	;any time player A has 2/4 and two empty spaces, we add 10 to the score
 	;any time player A has 3/4 and an empty space, we add 75 to the score
 	;any time player A has 4 in a row, we add 5000 to the score (since winning is always the best option)
+
+	;----important caveat----
+	;currently the ai is only ever looking one move ahead to see which move will give it the best score.
+	;this means it does not correctly notice when player A is one move away from winning
+	;to fix this, playerA having 3 in a row should be weighted heavier than the ai making 3 in a row to encourage the ai to block
+
 	;any time player B meets one of the above conditions, we subtract that amount from the score
 	mov esi, ecx
+	dec esi ;to properly handle index zero
 	;Each of the helper functions takes a value in esi which is the starting cell to check from
 	;and returns a value in ax where al = # of Player A pieces and ah = # of Player B pieces.
 	call CheckRight
@@ -218,8 +227,8 @@ adjustScore PROC
 		;if playerA has three pieces, check if the other cell is empty
 		cmp ah, 0
 		jne check4A
-		;if it is empty, we add 75 to eax
-		add ebx, 75
+		;if it is empty, we add 2000 to eax
+		add ebx, 1000
 
 	check4A:
 		cmp al, 4
@@ -391,7 +400,7 @@ UserMove PROC USES eax ebx ecx edx
 UserMove ENDP
 
 AIMove PROC USES eax ebx ecx edx
-	call GetAIMOVE
+	call GetAIMove
 	mov esi, ecx ;column returned by GetAIMove
 	mov edx, 'B' ;player piece
 
